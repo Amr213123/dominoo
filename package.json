@@ -1,0 +1,20 @@
+{
+  "name": "dominoo",
+  "version": "1.1.0",
+  "private": true,
+  "description": "دومينو أونلاين على Cloudflare Workers — غرف 2 إلى 4 لاعبين، أوضاع 101 و151",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

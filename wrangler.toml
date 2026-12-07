@@ -1,0 +1,25 @@
+name = "dominoo"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# كل حاجة في public بتتقدّم كملفات ثابتة (index.html, app.js, styles.css, game.js)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# غرفة = Durable Object
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# لوبي الغرف العامة = Durable Object واحد
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room", "Lobby"]
+
+[observability]
+enabled = true

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1116">
+<title>دومينو أونلاين</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= LOBBY ================= -->
+  <section class="screen" id="s-lobby">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <span class="lg-t"><i></i><i></i></span>
+        <span class="lg-t"><i></i><i></i><i></i></span>
+      </div>
+      <h1>دومينو</h1>
+      <p class="tag">العب أونلاين مع أصحابك</p>
+    </div>
+
+    <div class="card">
+      <label class="lbl" for="name">اسمك</label>
+      <input id="name" class="inp" maxlength="18" placeholder="اكتب اسمك" autocomplete="nickname">
+    </div>
+
+    <div class="card">
+      <div class="lbl">الوضع</div>
+      <div class="modes" id="modes"></div>
+    </div>
+
+    <div class="row2">
+      <button class="btn primary" id="btn-create-public">غرفة عامة</button>
+      <button class="btn ghost" id="btn-create-private">غرفة خاصة</button>
+    </div>
+
+    <div class="card">
+      <div class="lbl">دخول بكود</div>
+      <div class="row2">
+        <input id="code" class="inp code" maxlength="6" placeholder="ABC123" autocapitalize="characters" spellcheck="false">
+        <button class="btn" id="btn-join">دخول</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">غرف مفتوحة <span class="muted" id="rooms-count"></span></div>
+      <div class="rooms" id="rooms"><div class="empty">مفيش غرف مفتوحة دلوقتي، اعمل واحدة.</div></div>
+    </div>
+
+    <p class="hint">مش لاقي طوبة تنزل؟ اسحب من البركة. البركة فاضية؟ اعمل باص.</p>
+  </section>
+
+  <!-- ================= ROOM ================= -->
+  <section class="screen hidden" id="s-room">
+    <div class="roomhead">
+      <div>
+        <div class="muted small">كود الغرفة</div>
+        <div class="codebig" id="room-code">------</div>
+      </div>
+      <button class="btn tiny" id="btn-copy">نسخ</button>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div class="lbl">الوضع</div>
+        <div class="pill" id="room-mode">—</div>
+      </div>
+      <div class="seats" id="seats"></div>
+    </div>
+
+    <div class="row2" id="host-tools">
+      <button class="btn ghost" id="btn-bot">+ كمبيوتر</button>
+      <button class="btn ghost" id="btn-unbot">− كمبيوتر</button>
+    </div>
+
+    <button class="btn primary big" id="btn-start">ابدأ اللعبة</button>
+    <button class="btn link" id="btn-leave-room">خروج من الغرفة</button>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section class="screen game hidden" id="s-game">
+    <header class="ghead">
+      <div class="ghead-l">
+        <div class="round" id="g-round">جولة ١</div>
+        <div class="score" id="g-score"></div>
+      </div>
+      <button class="icon-btn" id="btn-menu" aria-label="القائمة">☰</button>
+    </header>
+
+    <div class="opponents" id="g-opponents"></div>
+
+    <div class="board" id="board">
+      <div class="chain" id="chain"></div>
+      <div class="board-empty" id="board-empty">نزّل أول طوبة</div>
+      <div class="ends" id="ends"></div>
+    </div>
+
+    <div class="turnbar" id="turnbar"></div>
+
+    <div class="handwrap">
+      <div class="actions" id="actions"></div>
+      <div class="hand" id="hand"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<div class="overlay hidden" id="overlay"><div class="sheet" id="sheet"></div></div>
+
+<script src="/game.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
